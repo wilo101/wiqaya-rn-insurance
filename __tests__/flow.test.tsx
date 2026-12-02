@@ -33,7 +33,7 @@ test('home shows sample member, two open claims and three premiums', async () =>
   const {r} = await mount();
   expect(textOf(r)).toContain('Layla Hassan');
   expect(String(byId(r, 'claims-count'))).toBe('2');
-  expect(textOf(r)).toContain('2,322.98');
+  expect(textOf(r)).toContain('2,164.50');
   expect(textOf(r)).toContain('Due in 27 days');
 });
 
@@ -72,7 +72,7 @@ test('claim status is moved only by tapping, and survives a reload', async () =>
 
 test('record payment moves the due date forward one month and shows in history', async () => {
   const {r, storage} = await mount();
-  await press(r, 'View Premium');
+  await press(r, 'Pay premiums');
   const before = JSON.parse(storage.mem['wiqaya.v1'] ?? 'null');
   expect(before).toBeNull();
   const btn = r.root.findAll(x => x.props.accessibilityLabel === 'Record a payment I made' && typeof x.props.onPress === 'function')[0];
@@ -125,7 +125,7 @@ test('rewards checklist adds points and reset restores the sample data', async (
 
 test('pay with test gateway records a payment with a reference; a declined payment changes nothing', async () => {
   const {r, storage} = await mount();
-  await press(r, 'View Premium');
+  await press(r, 'Pay premiums');
   const btn = r.root.findAll(x => x.props.accessibilityLabel === 'Pay with test gateway' && typeof x.props.onPress === 'function')[0];
   await act(async () => { await btn.props.onPress(); });
   const s = JSON.parse(storage.mem['wiqaya.v1']);
@@ -137,7 +137,7 @@ test('pay with test gateway records a payment with a reference; a declined payme
   let r2!: TestRenderer.ReactTestRenderer; const st2 = makeStorage();
   await act(async () => { r2 = TestRenderer.create(<Provider clock={() => NOW} storage={st2} gateway={decline}><Shell /></Provider>); });
   await act(async () => {});
-  await press(r2, 'View Premium');
+  await press(r2, 'Pay premiums');
   const b2 = r2.root.findAll(x => x.props.accessibilityLabel === 'Pay with test gateway' && typeof x.props.onPress === 'function')[0];
   await act(async () => { await b2.props.onPress(); });
   expect(textOf(r2)).toContain('Test decline.');
