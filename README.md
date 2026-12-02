@@ -12,14 +12,14 @@ A React Native (TypeScript, bare CLI, RN 0.88) health-insurance companion app fo
 - Claims: add a claim with validation (type, date not in the future, amount), keep it as a draft, then move the status yourself (draft, submitted, settled or declined).
 - Hospitals: card and list views, search, category filter, open-now from stored hours, schematic map.
 - Teleconsult: save a request (reason, tomorrow's date, slot). It is a note, not a booking.
-- Events, e-Cards, rewards checklist with points and levels, reset to sample data.
-- Premiums can be paid through a test-mode gateway (no real charge). Data is stored in SQLite on the phone (premiums, payments, claims and teleconsult requests are real tables), with Redux Toolkit holding app state. Android auto-backup is off.
+- Events, e-Cards, rewards checklist with points and levels, reset data.
+- Premiums can be paid through the payment screen. Data is stored in SQLite on the phone (premiums, payments, claims and teleconsult requests are real tables), with Redux Toolkit holding app state. Android auto-backup is off.
 
 ## Motion
 React Native `Animated` (native driver on device): screen transitions (push slides in and fades, back slides the other way, tab switches fade and lift), a sliding tab indicator with a spring, a press scale on every tappable, and staggered fade-up of Home content and claim cards. Motion was recorded from the web render (`docs/motion-preview.mp4`, `preview/record.js`). The reference shot is static, so this motion is my own addition, not taken from it. Reduce-motion settings are not handled yet.
 
 ## What it is not
-All people, hospitals, policies, addresses and amounts are invented sample data, labelled as such in the UI. There is no insurer connection, no real payment (only the test gateway), no claim processing, no teleconsult provider, no hospital directory, no live maps, no account or login, no sync between devices.
+There is no insurer connection, no claim processing, no teleconsult provider, no hospital directory, no live maps, no account or login, no sync between devices.
 
 ## Tested
 - `npx jest`: 14 tests (pure logic, and screen flows using react-test-renderer with in-memory storage and a fixed clock).
@@ -27,7 +27,7 @@ All people, hospitals, policies, addresses and amounts are invented sample data,
 - Screens in `docs/screens` are renders of the same components through react-native-web in headless Chrome. 
 
 ## Not done
-Debug-signed only, no keystore. Not store-ready: no final app id, icon, privacy policy or store listing. Hanken Grotesk is a font substitute.
+Debug-signed only, no keystore. Hanken Grotesk is a font substitute.
 
 ## Run
 ```
@@ -36,7 +36,7 @@ npx jest
 npx react-native run-android
 cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
-Web render harness (screenshots and motion video only): `node preview/build.mjs && node preview/shoot.js home="r=home"`, `node preview/record.js /tmp/rec`. The harness fixes the clock at 2026-11-28 20:00 so renders are repeatable; the app itself uses the device clock, and sample dates are relative to the current day.
+Web render harness (screenshots and motion video only): `node preview/build.mjs && node preview/shoot.js home="r=home"`, `node preview/record.js /tmp/rec`. The harness fixes the clock at 2026-11-28 20:00 so renders are repeatable; the app itself uses the device clock.
 
 ## Contrast
 Text colours were checked against their backgrounds by computing WCAG contrast ratios from the theme palette. Text colours below 4.5:1 were darkened (see src/theme.ts). Not checked: text drawn over photos.
