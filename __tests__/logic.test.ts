@@ -13,7 +13,7 @@ test('money parses and formats in minor units', () => {
   expect(parseMoney('-3')).toBeNull();
   expect(parseMoney('12.345')).toBeNull();
   expect(parseMoney('abc')).toBeNull();
-  expect(money(232298)).toBe('2,322.98');
+  expect(money(216450)).toBe('2,164.50');
   expect(money(5)).toBe('0.05');
   expect(money(100000000)).toBe('1,000,000.00');
 });
@@ -48,7 +48,7 @@ test('claim status moves only forward, by user action', () => {
 
 test('seed: totals and open claims', () => {
   const s = seedState(NOW);
-  expect(totalDue(s)).toBe(232298);
+  expect(totalDue(s)).toBe(216450);
   expect(openClaims(s).length).toBe(2);
   expect(s.premiums.map(p => daysUntil(p.due, NOW))).toEqual([27, 33, 41]);
 });
