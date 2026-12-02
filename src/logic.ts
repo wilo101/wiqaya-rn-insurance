@@ -48,7 +48,7 @@ export const prettyDate = (s: string) => {
   return d ? `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : s;
 };
 
-/** Minor units (piastres) to "2,322.98". */
+/** Minor units (piastres) to "2,164.50". */
 export function money(minor: number): string {
   const neg = minor < 0;
   const a = Math.abs(minor);
