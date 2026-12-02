@@ -16,9 +16,9 @@ export const DOCTORS = [
 ];
 
 export const EVENTS = [
-  {id: 'e1', tag: 'News', title: 'Why small habits lower claims more than big plans', photo: 'typing',
+  {id: 'e1', tag: 'Article', title: 'Why small habits lower claims more than big plans', photo: 'typing',
     body: 'Sample article, written as placeholder content. Short routines, like a yearly check-up and keeping prescriptions in one place, make claims easier to file because the paperwork already exists. This text is placeholder content written for the app, not insurer advice.'},
-  {id: 'e2', tag: 'Event Recap', title: 'A short guide to filing a claim without missing a receipt', photo: 'hand',
+  {id: 'e2', tag: 'Guide', title: 'A short guide to filing a claim without missing a receipt', photo: 'hand',
     body: 'Sample article, written as placeholder content. Photograph the receipt the same day, write the date and what it was for, and keep the original. In this app a claim is a note on your phone; always follow your insurer\'s own process to actually submit it.'},
 ];
 
@@ -31,9 +31,9 @@ export const seedState = (now: Date): State => ({
     {id: 'p3', name: 'Term Life', kind: 'Life', number: 'WQ-7710-2265-03'},
   ],
   premiums: [
-    {id: 'pr1', policyId: 'p1', amountMinor: 148000, due: iso(addDays(now, 27)), paid: []},
-    {id: 'pr2', policyId: 'p2', amountMinor: 42298, due: iso(addDays(now, 33)), paid: []},
-    {id: 'pr3', policyId: 'p3', amountMinor: 42000, due: iso(addDays(now, 41)), paid: []},
+    {id: 'pr1', policyId: 'p1', amountMinor: 136500, due: iso(addDays(now, 27)), paid: []},
+    {id: 'pr2', policyId: 'p2', amountMinor: 38750, due: iso(addDays(now, 33)), paid: []},
+    {id: 'pr3', policyId: 'p3', amountMinor: 41200, due: iso(addDays(now, 41)), paid: []},
   ],
   claims: [
     {id: 'c1', policyId: 'p1', type: 'Consultation', date: iso(addDays(now, -9)), amountMinor: 45000, note: 'Sample claim: GP visit', status: 'submitted', created: iso(addDays(now, -8)), sample: true},
