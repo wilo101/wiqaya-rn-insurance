@@ -1,7 +1,7 @@
 # Credits and licences
 ## Design reference
 The visual design of this app follows the Dribbble shot "Insurance Mobile App UI Design" by Ghani Pradita for Paperpillar: https://dribbble.com/shots/26673273-Insurance-Mobile-App-UI-Design
-The design belongs to its authors. This is an independent React Native implementation of that layout, written from scratch, for a private portfolio build. No image, icon or asset from the shot is included. Colours were read from the shot's published palette. Nothing here should be presented as original design work.
+The design belongs to its authors. This is an independent React Native implementation of that layout, written from scratch. No image, icon or asset from the shot is included. Colours were read from the shot's published palette. Nothing here should be presented as original design work.
 ## Photographs (Wikimedia Commons)
 All photos were cropped to 4:3 and resized to 800x600 JPEG. No other edits. A white fade is drawn over the bottom of some of them in the UI.
 - `src/photos/hand.jpg`: A hand rests on a laptop keyboard, pressing a key.jpg
