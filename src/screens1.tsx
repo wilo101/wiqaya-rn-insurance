@@ -25,19 +25,19 @@ export function Home({go}: {go: Go}) {
     <ScrollView contentContainerStyle={{paddingBottom: 130}} showsVerticalScrollIndicator={false}>
       <View style={{margin: 12, marginBottom: 0}}>
         <ImageBackground source={ART.header} style={{borderRadius: 36, overflow: 'hidden', paddingTop: 44, paddingHorizontal: 14, paddingBottom: 14}} imageStyle={{borderRadius: 36}}>
-          <Text style={{fontFamily: F.r, color: '#fff', textAlign: 'center', fontSize: 15}}>Welcome Back</Text>
+          <Text style={{fontFamily: F.r, color: '#fff', textAlign: 'center', fontSize: 15}}>Good to see you</Text>
           <Text accessibilityRole="header" style={{fontFamily: F.m, color: '#fff', textAlign: 'center', fontSize: 31, letterSpacing: -0.6, marginTop: 4}}>{state.member.name}</Text>
           <Tap onPress={() => go('claims')} accessibilityRole="button" accessibilityLabel="Open claims" style={{marginTop: 34, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.32)', borderRadius: 999, padding: 6, paddingRight: 18, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.55)'}}>
             <View style={{width: 42, height: 42, borderRadius: 14, backgroundColor: '#E8803F', alignItems: 'center', justifyContent: 'center'}}>
               <Text style={{fontFamily: F.s, color: '#fff', fontSize: 17}} testID="claims-count">{claims}</Text>
             </View>
-            <Text style={{fontFamily: F.m, color: C.ink, fontSize: 14.5, flex: 1, marginLeft: 12}}>{claims === 1 ? 'You have 1 claim in progress' : `You have ${claims} claims in progress`}</Text>
+            <Text style={{fontFamily: F.m, color: C.ink, fontSize: 14.5, flex: 1, marginLeft: 12}}>{claims === 1 ? '1 claim is being reviewed' : `${claims} claims are being reviewed`}</Text>
             <Icon name="chev" size={16} color={C.ink} />
           </Tap>
           <Card style={{marginTop: 12, padding: 0, overflow: 'hidden'}}>
             <View style={{padding: 22, paddingBottom: 18, flexDirection: 'row', justifyContent: 'space-between'}}>
               <View style={{flex: 1}}>
-                <Text style={[T.h3, {fontSize: 19}]} testID="premium-count">{prem.length} Upcoming Premiums</Text>
+                <Text style={[T.h3, {fontSize: 19}]} testID="premium-count">{prem.length} {prem.length === 1 ? 'premium' : 'premiums'} coming up</Text>
                 <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 10}}>
                   <Icon name="clock" size={15} color={C.grey} />
                   <Text style={[T.small, {marginLeft: 7}]}>{next ? dueText(daysUntil(next.due, now)) : 'Nothing due'}</Text>
@@ -49,7 +49,7 @@ export function Home({go}: {go: Go}) {
             </View>
             <View style={{borderTopWidth: 1, borderTopColor: C.line, padding: 14, paddingLeft: 22, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
               <Text style={[T.body, {fontFamily: F.m}]} testID="total-due">EGP {money(totalDue(state))}</Text>
-              <DarkButton label="View Premium" onPress={() => go('premiums')} />
+              <DarkButton label="Pay premiums" onPress={() => go('premiums')} />
             </View>
           </Card>
         </ImageBackground>
@@ -78,7 +78,7 @@ export function Home({go}: {go: Go}) {
           ))}
         </ScrollView>
 
-        <Section title="e-Cards" />
+        <Section title="Member cards" />
         <Tap onPress={() => go('ecard')} accessibilityRole="button" accessibilityLabel="Open e-card">
           <ImageBackground source={ART.ecard} style={{height: 170, borderRadius: 28, overflow: 'hidden', padding: 18}} imageStyle={{borderRadius: 28}}>
             <Text style={{fontFamily: F.m, color: '#fff', fontSize: 20, alignSelf: 'flex-end', letterSpacing: 0.5}}>{state.policies[0].number}</Text>
@@ -93,7 +93,7 @@ export function Home({go}: {go: Go}) {
           </ImageBackground>
         </Tap>
 
-        <Section title="Latest Teleconsult" />
+        <Section title="Last video visit" />
         <View style={{backgroundColor: '#E1E0DF', borderRadius: 28, padding: 18}}>
           {tele ? (
             <>
