@@ -1,4 +1,17 @@
 {
-  "name": "Wiqaya",
-  "displayName": "Wiqaya"
+  "expo": {
+    "name": "Wiqaya",
+    "slug": "wiqaya",
+    "version": "1.0.0",
+    "scheme": "wiqaya",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "dev.walaa.wiqaya"
+    },
+    "android": {
+      "package": "dev.walaa.wiqaya",
+      "allowBackup": false
+    },
+    "plugins": [["expo-dev-client", {"addGeneratedScheme": false}]]
+  }
 }

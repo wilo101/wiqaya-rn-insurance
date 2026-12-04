@@ -4,7 +4,8 @@ import React, {createContext, useCallback, useContext, useEffect, useMemo, useRe
 import {Provider as ReduxProvider, useSelector} from 'react-redux';
 import {makeStore} from './redux';
 import {ChargeResult, PaymentGateway, TestGateway} from './gateway';
-import {openNativeDb, sqliteStorage} from './db';
+import {sqliteStorage} from './db';
+import {openNativeDb} from './dbDriver';
 import {
   addMonthsISO, Claim, ClaimStatus, daysUntil, iso, nextStatuses, State, TeleRequest, validateClaim,
 } from './logic';

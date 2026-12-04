@@ -1,15 +1,9 @@
 // SQLite persistence. Premiums, payments, claims and teleconsult requests are real tables; the rest is key/value rows.
-// The native module is required lazily so Jest can inject Node SQLite. The SQLite file is not encrypted.
+// The SQLite file is not encrypted.
 type P = (string | number | null)[];
 export type SqlDb = {run(sql: string, params?: P): void; all(sql: string, params?: P): Record<string, any>[]};
 export type Storage = {getItem: (k: string) => Promise<string | null>; setItem: (k: string, v: string) => Promise<void>};
 
-export function openNativeDb(): SqlDb {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const {open} = require('@op-engineering/op-sqlite');
-  const db = open({name: 'wiqaya.db'});
-  return {run: (sql, p) => { db.executeSync(sql, p); }, all: (sql, p) => (db.executeSync(sql, p).rows ?? []) as Record<string, any>[]};
-}
 const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS premium (pos INTEGER PRIMARY KEY, id TEXT NOT NULL, policy_id TEXT NOT NULL, amount_minor INTEGER NOT NULL, due TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS premium_paid (premium_id TEXT NOT NULL, pos INTEGER NOT NULL, paid_on TEXT NOT NULL, amount_minor INTEGER NOT NULL, ref TEXT)',

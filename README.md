@@ -4,7 +4,7 @@
 
 # Wiqaya (working title)
 
-A React Native (TypeScript, bare CLI, RN 0.88) health-insurance companion app for a single member. Package id `dev.walaa.wiqaya` is a placeholder. Design follows the Dribbble shot by Ghani Pradita / Paperpillar, see CREDITS.md.
+A React Native (TypeScript, Expo SDK 58, RN 0.88) health-insurance companion app for a single member. Package id `dev.walaa.wiqaya` is a placeholder. Design follows the Dribbble shot by Ghani Pradita / Paperpillar, see CREDITS.md.
 
 ## What works
 - Home: member header, open claims count, upcoming premiums, services, events, member cards, last video visit request.
@@ -22,21 +22,27 @@ React Native `Animated` (native driver on device): screen transitions (push slid
 All people, hospitals, policies, addresses and amounts are invented sample data, labelled as such in the UI. There is no insurer connection, no real payment (only the test gateway), no claim processing, no teleconsult provider, no hospital directory, no live maps, no account or login, no sync between devices.
 
 ## Tested
-- `npx jest`: 14 tests (pure logic, and screen flows using react-test-renderer with in-memory storage and a fixed clock).
+- `npx jest`: 19 tests (platform/storage, pure logic, and screen flows using react-test-renderer with in-memory storage and a fixed clock).
 - `npx tsc --noEmit`.
 - Screens in `docs/screens` are renders of the same components through react-native-web in headless Chrome. They are not device or emulator captures.
-- The release APK was built (arm64-v8a only). It has NOT been installed or run on a device or emulator. iOS was not built or tested.
+- Before the Expo migration, the release APK was built (arm64-v8a only), but not run on a device.
 
 ## Not done
 Debug-signed only, no keystore. Not store-ready: no final app id, icon, privacy policy or store listing. Hanken Grotesk is a font substitute.
 
 ## Run
+Wiqaya uses an **Expo development build**, not Expo Go. The development build includes OP-SQLite, which preserves the existing native database and schema. The package and bundle ID stay `dev.walaa.wiqaya`. The native projects are kept in source control; do not use `expo prebuild --clean` to replace them.
+
+```sh
+npm ci --legacy-peer-deps
+npm test -- --runInBand
+npm exec -- tsc --noEmit
+npm run android  # Android SDK and an emulator or USB device
+npm run ios      # macOS, Xcode and CocoaPods
+npm start        # reopen Metro after installing the development build
 ```
-npm install --legacy-peer-deps
-npx jest
-npx react-native run-android
-cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
-```
+
+The iOS minimum is 16.4. Expo uses the `wiqaya://` app scheme to open the development build. Metro networking is enabled in debug only. The Android release build remains offline, with backup disabled.
 Web render harness (screenshots and motion video only): `node preview/build.mjs && node preview/shoot.js home="r=home"`, `node preview/record.js /tmp/rec`. The harness fixes the clock at 2026-11-28 20:00 so renders are repeatable; the app itself uses the device clock, and sample dates are relative to the current day.
 
 ## Contrast
